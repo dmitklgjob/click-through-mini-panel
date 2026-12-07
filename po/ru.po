@@ -1,0 +1,149 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Click-Through Mini Panel\n"
+"PO-Revision-Date: 2026-11-26 00:00+0000\n"
+"Last-Translator: Click-Through Mini Panel contributors\n"
+"Language-Team: Russian\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "General"
+msgstr "Основные"
+
+msgid "Panel background"
+msgstr "Фон панели"
+
+msgid "Background color"
+msgstr "Цвет фона"
+
+msgid "Background transparency (%)"
+msgstr "Прозрачность фона (%)"
+
+msgid "Reset to defaults"
+msgstr "Сбросить настройки по умолчанию"
+
+msgid "Clock"
+msgstr "Часы"
+
+msgid "Choose a font"
+msgstr "Выбор шрифта"
+
+msgid "Font"
+msgstr "Шрифт"
+
+msgid "Font size (pt)"
+msgstr "Размер шрифта (пт)"
+
+msgid "Panel text"
+msgstr "Текст панели"
+
+msgid "Text color"
+msgstr "Цвет текста"
+
+msgid "Panel elements"
+msgstr "Элементы панели"
+
+msgid "Drag the handles to change the order of the elements."
+msgstr "Перетаскивайте элементы за ручки, чтобы изменить их порядок."
+
+msgid "VPN status icon"
+msgstr "Значок состояния VPN"
+
+msgid "VPN settings"
+msgstr "Настройки VPN"
+
+msgid "Country flag"
+msgstr "Флаг страны"
+
+msgid "Looking up country"
+msgstr "Определение страны"
+
+msgid "Could not determine country"
+msgstr "Не удалось определить страну"
+
+msgid "Keyboard layout"
+msgstr "Раскладка клавиатуры"
+
+msgid "Drag to reorder"
+msgstr "Перетащить для изменения порядка"
+
+msgid "Keep at least one panel element enabled."
+msgstr "Хотя бы один элемент панели должен быть включён."
+
+msgid "When enabled, the selected service sees your public IP to look up your country."
+msgstr "Если флаг включён, выбранный сервис видит ваш публичный IP-адрес, чтобы определить страну."
+
+msgid "Country lookup service"
+msgstr "Сервис определения страны"
+
+msgid "About"
+msgstr "О расширении"
+
+msgid "Hold Ctrl and drag to move the panel. Release Ctrl to let clicks pass through."
+msgstr "Удерживайте Ctrl и перетащите панель, чтобы переместить её. Отпустите Ctrl, чтобы клики проходили сквозь панель."
+
+msgid "License"
+msgstr "Лицензия"
+
+msgid "Source Code"
+msgstr "Исходный код"
+
+msgid "Report an Issue"
+msgstr "Сообщить о проблеме"
+
+msgid "OK"
+msgstr "ОК"
+
+msgid "VPN active"
+msgstr "VPN включён"
+
+msgid "VPN inactive"
+msgstr "VPN выключен"
+
+msgid "VPN connection types"
+msgstr "Типы VPN-соединений"
+
+msgid "Active connections of these NetworkManager types count as VPN."
+msgstr "Активные соединения этих типов NetworkManager считаются VPN."
+
+msgid "Reset VPN types"
+msgstr "Сбросить типы VPN-соединений"
+
+msgid "About connection types"
+msgstr "О типах соединений"
+
+msgid "Enter a NetworkManager type, such as vpn, wireguard, tun or tap. For a single connection, use the allowed or blocked list."
+msgstr "Введите тип NetworkManager, например vpn, wireguard, tun или tap. Для конкретного соединения используйте список разрешённых или исключённых."
+
+msgid "Add a VPN connection type"
+msgstr "Добавить тип VPN-соединения"
+
+msgid "Connection types"
+msgstr "Типы соединений"
+
+msgid "Blocked connections"
+msgstr "Исключённые соединения"
+
+msgid "Never treat these connections as VPN. This list takes priority."
+msgstr "Эти соединения никогда не считаются VPN. Этот список имеет приоритет."
+
+msgid "Allowed connections"
+msgstr "Разрешённые соединения"
+
+msgid "Treat these active connections as VPN regardless of type."
+msgstr "Активные соединения из этого списка считаются VPN независимо от типа."
+
+msgid "Choose a connection to add"
+msgstr "Выберите соединение для добавления"
+
+msgid "Connections"
+msgstr "Соединения"
+
+msgid "Add"
+msgstr "Добавить"
+
+msgid "Remove"
+msgstr "Удалить"

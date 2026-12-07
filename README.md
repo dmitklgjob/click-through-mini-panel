@@ -1,0 +1,36 @@
+# Click-Through Mini Panel
+
+A compact panel for GNOME Shell that keeps the clock, VPN status, and keyboard layout visible above your windows. Clicks pass through the panel while Ctrl is released. Hold Ctrl and drag to move it.
+
+![Click-Through Mini Panel displaying the clock, VPN status, and keyboard layout above a text editor](screenshot.png)
+
+## Requirements
+
+- GNOME Shell 50
+- NetworkManager and its GObject introspection bindings for VPN status and preferences
+
+## Install from source
+
+Run `make install` from the project directory. On Wayland, log out and back in, then enable **Click-Through Mini Panel** in the Extensions app.
+
+Run `make package` to build a ZIP archive in `build/`.
+
+## Preferences
+
+Open the extension's settings in the Extensions app. Adjust the panel's colors, transparency, and font, or hide and reorder its indicators. In the **VPN** tab, choose which NetworkManager connection types and individual connections count as VPNs.
+
+The optional **Country flag** is off by default. When enabled, the extension makes an HTTPS request to the selected country lookup service. That service sees the public IP address used for the request and returns a country code. You can turn the flag off to stop those requests.
+
+## Test locally
+
+From a Wayland session, run `make run` to start a nested GNOME Shell session with the extension enabled. This requires GNOME Shell's development kit and the GLib and gettext build tools. To test the English interface, run:
+
+```sh
+LC_ALL=C.UTF-8 LANGUAGE=en make run
+```
+
+## License
+
+Licensed under GPL-2.0-or-later. See [LICENSE](LICENSE).
+
+Report bugs or request features in [GitHub Issues](https://github.com/dmitklgjob/click-through-mini-panel/issues).

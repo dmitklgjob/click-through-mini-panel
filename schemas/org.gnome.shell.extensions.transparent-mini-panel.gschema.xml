@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.transparent-mini-panel"
+          path="/org/gnome/shell/extensions/transparent-mini-panel/">
+    <key name="panel-position" type="(bii)">
+      <default>(false, 0, 0)</default>
+    </key>
+    <key name="font-family" type="s">
+      <default>'Ubuntu Mono'</default>
+    </key>
+    <key name="font-size" type="i">
+      <range min="6" max="96"/>
+      <default>14</default>
+    </key>
+    <key name="text-color" type="s">
+      <default>'#ffffff'</default>
+    </key>
+    <key name="background-color" type="s">
+      <default>'#813d9c'</default>
+    </key>
+    <key name="background-opacity" type="i">
+      <range min="0" max="100"/>
+      <default>66</default>
+    </key>
+    <key name="show-vpn-status" type="b">
+      <default>true</default>
+    </key>
+    <key name="show-vpn" type="b">
+      <default>true</default>
+    </key>
+    <key name="show-clock" type="b">
+      <default>true</default>
+    </key>
+    <key name="show-layout" type="b">
+      <default>true</default>
+    </key>
+    <key name="panel-elements" type="as">
+      <default>['show-clock', 'show-vpn', 'show-layout']</default>
+    </key>
+    <key name="vpn-connection-types" type="as">
+      <default>['vpn', 'wireguard']</default>
+    </key>
+    <key name="vpn-connections-blocklist" type="as">
+      <default>[]</default>
+    </key>
+    <key name="vpn-connections-allowlist" type="as">
+      <default>[]</default>
+    </key>
+    <key name="show-country-flag" type="b">
+      <default>false</default>
+    </key>
+    <key name="country-provider" type="i">
+      <range min="0" max="2"/>
+      <default>0</default>
+    </key>
+  </schema>
+</schemalist>

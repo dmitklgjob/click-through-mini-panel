@@ -1,0 +1,45 @@
+.transparent-mini-panel {
+    spacing: 8px;
+}
+
+.transparent-mini-panel-vpn-group {
+    spacing: 5px;
+    padding: 0 5px;
+    border-radius: 10px;
+    background-color: rgba(0, 0, 0, 0.24);
+}
+
+.transparent-mini-panel {
+    padding: 3px 8px;
+}
+
+.transparent-mini-panel-text {
+    font-weight: bold;
+}
+
+.transparent-mini-panel-vpn {
+    icon-size: 16px;
+}
+
+.transparent-mini-panel-vpn.vpn-active {
+    color: #6ae252;
+}
+
+.transparent-mini-panel-vpn.vpn-inactive {
+    color: #e25252;
+}
+
+.transparent-mini-panel-flag {
+    font-family: "Noto Color Emoji";
+    font-size: 14pt;
+}
+
+.transparent-mini-panel-country-slot {
+    min-width: 27px;
+    min-height: 20px;
+}
+
+.transparent-mini-panel-country-warning {
+    color: #f9d65c;
+    icon-size: 16px;
+}
