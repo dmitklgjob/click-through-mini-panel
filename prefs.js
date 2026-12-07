@@ -319,7 +319,7 @@ export default class TransparentMiniPanelPreferences extends ExtensionPreference
         });
         const group = new Adw.PreferencesGroup({
             title: this.metadata.name,
-            description: _('Hold Ctrl and drag to move the panel. Release Ctrl to let clicks pass through.'),
+            description: _('Hold Ctrl and drag to move the panel. Hold Ctrl and right-click the panel to open settings. Release Ctrl to let clicks pass through.'),
         });
         group.add(new Adw.ActionRow({title: _('License'), subtitle: 'GPL-2.0-or-later'}));
         const links = new Adw.PreferencesGroup();

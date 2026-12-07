@@ -17,7 +17,7 @@ Run `make package` to build a ZIP archive in `build/`.
 
 ## Preferences
 
-Open the extension's settings in the Extensions app. Adjust the panel's colors, transparency, and font, or hide and reorder its indicators. In the **VPN** tab, choose which NetworkManager connection types and individual connections count as VPNs.
+Hold Ctrl and right-click the panel to open its settings. You can also open them in the Extensions app. Adjust the panel's colors, transparency, and font, or hide and reorder its indicators. In the **VPN** tab, choose which NetworkManager connection types and individual connections count as VPNs.
 
 The optional **Country flag** is off by default. When enabled, the extension makes an HTTPS request to the selected country lookup service. That service sees the public IP address used for the request and returns a country code. You can turn the flag off to stop those requests.
 
