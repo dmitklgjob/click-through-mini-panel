@@ -66,7 +66,7 @@ export default class TransparentMiniPanel extends Extension {
         });
         for (const actor of [this._vpnIcon, this._countrySlot]) {
             this._vpnGroup.add_child(actor);
-            actor.connect('notify::visible', () => this._syncVpnVisibility());
+            actor.connectObject('notify::visible', () => this._syncVpnVisibility(), this._panel);
         }
         this._layoutLabel = new St.Label({
             style_class: 'transparent-mini-panel-text',
@@ -82,7 +82,7 @@ export default class TransparentMiniPanel extends Extension {
         for (const actor of Object.values(this._elements))
             this._panel.add_child(actor);
         for (const actor of [this._vpnGroup, this._layoutLabel])
-            actor.connect('notify::visible', () => this._syncPanelVisibility());
+            actor.connectObject('notify::visible', () => this._syncPanelVisibility(), this._panel);
         this._syncPanelOrder();
         this._inputSources = getInputSourceManager();
         this._inputSources.connectObject(
@@ -93,15 +93,10 @@ export default class TransparentMiniPanel extends Extension {
         this._monitor = null;
         this._needsInitialPosition = true;
         this._updateTime();
-        this._clock.connect('notify::clock', () => this._updateTime());
-        this._panel.connect('notify::mapped', panel => this._setCompositingRequired(panel.mapped));
-        this._panel.connect('destroy', () => {
-            this._panel = null;
-            this._label = null;
-            this._setPointerFocus(false);
-            this._setCompositingRequired(false);
-        });
-        this._panel.connect('notify::allocation', () => this._queueFit());
+        this._clockId = this._clock.connect('notify::clock', () => this._updateTime());
+        this._mappedId = this._panel.connect('notify::mapped', panel =>
+            this._setCompositingRequired(panel.mapped));
+        this._allocationId = this._panel.connect('notify::allocation', () => this._queueFit());
         this._eventId = global.stage.connect('captured-event', (_actor, event) =>
             this._handleEvent(event));
 
@@ -154,8 +149,27 @@ export default class TransparentMiniPanel extends Extension {
         Main.layoutManager.disconnect(this._monitorsChangedId);
         this._settings.disconnect(this._settingsId);
         this._stopNetworkMonitor();
+        this._clock.disconnect(this._clockId);
+        this._panel.disconnect(this._mappedId);
+        this._panel.disconnect(this._allocationId);
+        this._inputSources.disconnectObject(this._panel);
+        for (const actor of [this._vpnIcon, this._countrySlot, this._vpnGroup, this._layoutLabel])
+            actor.disconnectObject(this._panel);
+        this._setPointerFocus(false);
+        this._setCompositingRequired(false);
+
+        this._label.destroy();
+        this._layoutLabel.destroy();
+        this._vpnIcon.destroy();
+        this._countryFlag.destroy();
+        this._countrySpinner.destroy();
+        this._countryWarning.destroy();
+        this._countrySlot.destroy();
+        this._vpnGroup.destroy();
+        this._panel.destroy();
+        this._label = null;
+        this._panel = null;
         this._settings = null;
-        this._panel?.destroy();
         this._inputSources = null;
         this._layoutLabel = null;
         this._elements = null;
@@ -166,7 +180,6 @@ export default class TransparentMiniPanel extends Extension {
         this._countryWarning = null;
         this._vpnGroup = null;
         this._seat = null;
-        this._clock.run_dispose();
         this._clock = null;
     }
 
