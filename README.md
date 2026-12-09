@@ -6,7 +6,7 @@ A compact panel for GNOME Shell that keeps the clock, VPN status, and keyboard l
 
 ## Requirements
 
-- GNOME Shell 50
+- GNOME Shell 50 or 51
 - NetworkManager and its GObject introspection bindings for VPN status and preferences
 
 ## Install from source

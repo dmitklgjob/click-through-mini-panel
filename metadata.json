@@ -4,6 +4,6 @@
   "description": "Keep the clock, VPN status, and keyboard layout visible above your windows. Clicks pass through the panel unless you hold Ctrl. Hold Ctrl and drag to move the panel, or hold Ctrl and right-click the panel to open settings.",
   "url": "https://github.com/dmitklgjob/click-through-mini-panel",
   "gettext-domain": "transparent-mini-panel",
-  "shell-version": ["50"],
+  "shell-version": ["50", "51"],
   "settings-schema": "org.gnome.shell.extensions.transparent-mini-panel"
 }
