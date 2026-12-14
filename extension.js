@@ -136,10 +136,20 @@ export default class TransparentMiniPanel extends Extension {
             this._syncPointer();
             return GLib.SOURCE_CONTINUE;
         });
+
+        // Shell also destroys the panel directly when the session ends.
+        this._destroyId = this._panel.connect('destroy', () =>
+            this._cleanupPanel({destroyActors: false}));
     }
 
     disable() {
+        if (this._panel)
+            this._cleanupPanel({destroyActors: true});
+    }
+
+    _cleanupPanel({destroyActors}) {
         GLib.Source.remove(this._pointerSource);
+        this._pointerSource = 0;
         this._finishDrag();
         if (this._positionSource) {
             GLib.Source.remove(this._positionSource);
@@ -150,25 +160,30 @@ export default class TransparentMiniPanel extends Extension {
         this._settings.disconnect(this._settingsId);
         this._stopNetworkMonitor();
         this._clock.disconnect(this._clockId);
+        this._panel.disconnect(this._destroyId);
         this._panel.disconnect(this._mappedId);
         this._panel.disconnect(this._allocationId);
         this._inputSources.disconnectObject(this._panel);
-        for (const actor of [this._vpnIcon, this._countrySlot, this._vpnGroup, this._layoutLabel])
-            actor.disconnectObject(this._panel);
         this._setPointerFocus(false);
         this._setCompositingRequired(false);
 
-        this._label.destroy();
-        this._layoutLabel.destroy();
-        this._vpnIcon.destroy();
-        this._countryFlag.destroy();
-        this._countrySpinner.destroy();
-        this._countryWarning.destroy();
-        this._countrySlot.destroy();
-        this._vpnGroup.destroy();
-        this._panel.destroy();
+        if (destroyActors) {
+            for (const actor of [this._vpnIcon, this._countrySlot, this._vpnGroup, this._layoutLabel])
+                actor.disconnectObject(this._panel);
+            this._label.destroy();
+            this._layoutLabel.destroy();
+            this._vpnIcon.destroy();
+            this._countryFlag.destroy();
+            this._countrySpinner.destroy();
+            this._countryWarning.destroy();
+            this._countrySlot.destroy();
+            this._vpnGroup.destroy();
+            this._panel.destroy();
+        }
+
         this._label = null;
         this._panel = null;
+        this._monitor = null;
         this._settings = null;
         this._inputSources = null;
         this._layoutLabel = null;
