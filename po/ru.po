@@ -55,8 +55,8 @@ msgstr "Значок состояния VPN"
 msgid "VPN settings"
 msgstr "Настройки VPN"
 
-msgid "Country flag"
-msgstr "Флаг страны"
+msgid "Country code"
+msgstr "Код страны"
 
 msgid "Looking up country"
 msgstr "Определение страны"
@@ -74,7 +74,7 @@ msgid "Keep at least one panel element enabled."
 msgstr "Хотя бы один элемент панели должен быть включён."
 
 msgid "When enabled, the selected service sees your public IP to look up your country."
-msgstr "Если флаг включён, выбранный сервис видит ваш публичный IP-адрес, чтобы определить страну."
+msgstr "Если настройка включена, выбранный сервис видит ваш публичный IP-адрес, чтобы определить страну."
 
 msgid "Country lookup service"
 msgstr "Сервис определения страны"

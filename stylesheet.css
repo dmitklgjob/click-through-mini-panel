@@ -1,5 +1,6 @@
 .transparent-mini-panel {
     spacing: 8px;
+    padding: 3px 8px;
 }
 
 .transparent-mini-panel-vpn-group {
@@ -7,10 +8,6 @@
     padding: 0 5px;
     border-radius: 10px;
     background-color: rgba(0, 0, 0, 0.24);
-}
-
-.transparent-mini-panel {
-    padding: 3px 8px;
 }
 
 .transparent-mini-panel-text {
@@ -29,9 +26,9 @@
     color: #e25252;
 }
 
-.transparent-mini-panel-flag {
-    font-family: "Noto Color Emoji";
-    font-size: 14pt;
+.transparent-mini-panel-code {
+    font-weight: bold;
+    font-size: 10pt;
 }
 
 .transparent-mini-panel-country-slot {
