@@ -8,7 +8,8 @@ GETTEXT_DOMAIN := transparent-mini-panel
 
 package:
 	mkdir -p "$(BUILD_DIR)"
-	gnome-extensions pack --force --out-dir="$(BUILD_DIR)" --podir=po --extra-source=countryProviders.js --extra-source=panelElements.js --extra-source=shell --extra-source=prefs --extra-source=LICENSE .
+	gnome-extensions pack --force --out-dir="$(BUILD_DIR)" --podir=po --extra-source=countryProviders.js --extra-source=panelElements.js --extra-source=shell --extra-source=prefs \
+		--extra-source=icons --extra-source=LICENSE .
 
 install: package
 	gnome-extensions install --force "$(EXTENSION_ARCHIVE)"
@@ -49,7 +50,7 @@ run:
 	mkdir -m 700 "$$XDG_RUNTIME_DIR"; \
 	mkdir -p "$$extension_dir/schemas"; \
 	cp metadata.json extension.js stylesheet.css prefs.js countryProviders.js panelElements.js "$$extension_dir/"; \
-	cp -R shell prefs "$$extension_dir/"; \
+	cp -R shell prefs icons "$$extension_dir/"; \
 	cp schemas/*.gschema.xml "$$extension_dir/schemas/"; \
 	glib-compile-schemas --strict "$$extension_dir/schemas"; \
 	mkdir -p "$$extension_dir/locale/ru/LC_MESSAGES"; \

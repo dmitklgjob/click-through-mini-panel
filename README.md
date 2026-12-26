@@ -21,7 +21,7 @@ Hold Ctrl and right-click the panel to open its settings. You can also open them
 
 The **Battery** indicator appears last by default and hides when UPower reports no battery. Its icon is green at 50% or above, yellow at 25–49%, and red below 25%. A lightning bolt indicates charging. In the **Battery** tab you can adjust both thresholds and hide the percentage.
 
-The optional **Country code** is off by default. When enabled, the extension makes an HTTPS request to the selected country lookup service. That service sees the public IP address used for the request and returns a country code. You can turn this option off to stop those requests.
+The optional **Country flag** is off by default. When enabled, the extension makes an HTTPS request to the selected country lookup service. That service sees the public IP address used for the request and returns a country code. Flags are loaded locally. If no flag is available, the panel shows the two-letter country code. You can turn this option off to stop those requests.
 
 ## Test locally
 
@@ -34,5 +34,7 @@ make run-english
 ## License
 
 Licensed under GPL-2.0-or-later. See [LICENSE](LICENSE).
+
+The SVG flags come from [flag-icons 7.10.0](https://github.com/lipis/flag-icons) by Panayiotis Lipiridis and are distributed under the [MIT license](icons/flags/LICENSE).
 
 Report bugs or request features in [GitHub Issues](https://github.com/dmitklgjob/click-through-mini-panel/issues).

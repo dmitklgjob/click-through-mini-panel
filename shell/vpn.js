@@ -20,6 +20,12 @@ export class VpnIndicator {
             y_align: Clutter.ActorAlign.CENTER,
             visible: false,
         });
+        this._countryFlag = new St.Icon({
+            icon_size: 20,
+            y_align: Clutter.ActorAlign.CENTER,
+            x_align: Clutter.ActorAlign.CENTER,
+            visible: false,
+        });
         this._countryCode = new St.Label({
             style_class: 'transparent-mini-panel-code',
             y_align: Clutter.ActorAlign.CENTER,
@@ -44,7 +50,7 @@ export class VpnIndicator {
             y_align: Clutter.ActorAlign.CENTER,
             visible: false,
         });
-        for (const actor of [this._countryCode, this._countrySpinner, this._countryWarning])
+        for (const actor of [this._countryFlag, this._countryCode, this._countrySpinner, this._countryWarning])
             this._countrySlot.add_child(actor);
         this.actor = new St.BoxLayout({
             style_class: 'transparent-mini-panel-vpn-group',
@@ -81,6 +87,7 @@ export class VpnIndicator {
         this._network = null;
         this._settings = null;
         this._vpnIcon = null;
+        this._countryFlag = null;
         this._countryCode = null;
         this._countrySlot = null;
         this._countrySpinner = null;
@@ -197,6 +204,7 @@ export class VpnIndicator {
 
     _setCountryState(state) {
         this._countrySlot.visible = state !== 'hidden';
+        this._countryFlag.visible = state === 'flag';
         this._countryCode.visible = state === 'code';
         this._countryWarning.visible = state === 'error';
         if (state === 'loading') {
@@ -227,13 +235,32 @@ export class VpnIndicator {
                 if (this._countryLookup !== cancellable)
                     return;
                 if (typeof code === 'string' && /^[a-z]{2}$/i.test(code)) {
-                    this._countryCode.text = code.toUpperCase();
-                    this._setCountryState('code');
-                } else {
-                    this._setCountryState('error');
+                    this._showCountry(code.toUpperCase(), cancellable);
+                    return;
                 }
                 this._countryLookup = null;
+                this._setCountryState('error');
             });
     }
 
+    _showCountry(code, cancellable) {
+        const root = Gio.File.new_for_uri(import.meta.url).get_parent().get_parent();
+        const flag = root.resolve_relative_path(`icons/flags/${code.toLowerCase()}.svg`);
+        flag.query_info_async('standard::type', Gio.FileQueryInfoFlags.NONE, GLib.PRIORITY_DEFAULT,
+            cancellable, (file, result) => {
+                if (this._countryLookup !== cancellable)
+                    return;
+                this._countryLookup = null;
+                try {
+                    file.query_info_finish(result);
+                } catch {
+                    this._countryCode.text = code;
+                    this._setCountryState('code');
+                    return;
+                }
+                this._countryFlag.gicon = new Gio.FileIcon({file});
+                this._countryFlag.accessible_name = code;
+                this._setCountryState('flag');
+            });
+    }
 }

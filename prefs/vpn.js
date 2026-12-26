@@ -16,14 +16,14 @@ export class VpnPreferences {
         });
         const group = new Adw.PreferencesGroup();
         const status = new Adw.SwitchRow({title: _('VPN status icon')});
-        const code = new Adw.SwitchRow({
-            title: _('Country code'),
+        const flag = new Adw.SwitchRow({
+            title: _('Country flag'),
             subtitle: _('When enabled, the selected service sees your public IP to look up your country.'),
         });
         settings.bind('show-vpn-status', status, 'active', Gio.SettingsBindFlags.DEFAULT);
-        settings.bind('show-country-flag', code, 'active', Gio.SettingsBindFlags.DEFAULT);
+        settings.bind('show-country-flag', flag, 'active', Gio.SettingsBindFlags.DEFAULT);
         group.add(status);
-        group.add(code);
+        group.add(flag);
         group.add(this._createCountryProviderRow(settings));
         page.add(group);
         const connections = Gtk.StringList.new([]);

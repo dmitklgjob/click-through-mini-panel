@@ -55,8 +55,8 @@ msgstr "Значок состояния VPN"
 msgid "VPN settings"
 msgstr "Настройки VPN"
 
-msgid "Country code"
-msgstr "Код страны"
+msgid "Country flag"
+msgstr "Флаг страны"
 
 msgid "Looking up country"
 msgstr "Определение страны"
