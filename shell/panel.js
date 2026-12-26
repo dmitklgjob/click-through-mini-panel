@@ -9,6 +9,7 @@ import St from 'gi://St';
 import {getInputSourceManager} from 'resource:///org/gnome/shell/ui/status/keyboard.js';
 import {getPanelOrder} from '../panelElements.js';
 
+import {BatteryIndicator} from './battery.js';
 import {PanelInteraction} from './interaction.js';
 import {VpnIndicator} from './vpn.js';
 
@@ -21,6 +22,7 @@ function rgbChannels(hex, fallback) {
 export class Panel {
     constructor(settings, openPreferences) {
         this._settings = settings;
+        this._battery = new BatteryIndicator(settings);
         this._vpn = new VpnIndicator(settings);
         this._clock = new GnomeDesktop.WallClock({time_only: true, force_seconds: true});
         this.actor = new St.BoxLayout({style_class: 'transparent-mini-panel'});
@@ -35,10 +37,11 @@ export class Panel {
             'show-clock': this._clockLabel,
             'show-vpn': this._vpn.actor,
             'show-layout': this._layoutLabel,
+            'show-battery': this._battery.actor,
         };
         for (const actor of Object.values(this._elements))
             this.actor.add_child(actor);
-        for (const actor of [this._vpn.actor, this._layoutLabel])
+        for (const actor of [this._vpn.actor, this._layoutLabel, this._battery.actor])
             actor.connectObject('notify::visible', () => this._syncPanelVisibility(), this.actor);
         this._syncPanelOrder();
         this._inputSources = getInputSourceManager();
@@ -69,6 +72,8 @@ export class Panel {
         this._settings.disconnect(this._settingsId);
         this._clock.disconnect(this._clockId);
         this._inputSources.disconnectObject(this.actor);
+        this._battery.destroy();
+        this._battery = null;
         this._vpn.destroy();
         this._vpn = null;
         this._clock = null;
@@ -101,7 +106,7 @@ export class Panel {
 
     _syncPanelVisibility() {
         this._clockLabel.visible = this._settings.get_boolean('show-clock') ||
-            (!this._vpn.actor.visible && !this._layoutLabel.visible);
+            (!this._vpn.actor.visible && !this._layoutLabel.visible && !this._battery.actor.visible);
     }
 
     _applyAppearance() {
@@ -120,6 +125,7 @@ export class Panel {
         `;
         this._clockLabel.set_style(textStyle);
         this._layoutLabel.set_style(textStyle);
+        this._battery.actor.set_style(textStyle);
     }
 
 }

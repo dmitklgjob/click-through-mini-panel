@@ -19,6 +19,7 @@ export default class TransparentMiniPanelPreferences extends ExtensionPreference
         const settings = this.getSettings();
         const settingsSignals = this._addGeneralPage(window, settings);
         const vpn = new VpnPreferences(window, settings);
+        settingsSignals.push(...this._addBatteryPage(window, settings));
         this._addAboutPage(window);
         window.connect('close-request', () => {
             vpn.destroy();
@@ -93,6 +94,7 @@ export default class TransparentMiniPanelPreferences extends ExtensionPreference
             'show-clock': _('Clock'),
             'show-vpn': 'VPN',
             'show-layout': _('Keyboard layout'),
+            'show-battery': _('Battery'),
         };
         let order = getPanelOrder(settings);
         const keys = new Map();
@@ -102,13 +104,14 @@ export default class TransparentMiniPanelPreferences extends ExtensionPreference
         for (const key of order) {
             const toggle = new Gtk.Switch({valign: Gtk.Align.CENTER});
             const row = new Adw.ActionRow({title: titles[key], activatable_widget: toggle});
-            if (key === 'show-vpn') {
+            if (key === 'show-vpn' || key === 'show-battery') {
+                const target = key === 'show-vpn' ? 'vpn' : 'battery';
                 const preferences = new Gtk.Button({
                     icon_name: 'emblem-system-symbolic',
-                    tooltip_text: _('VPN settings'),
+                    tooltip_text: target === 'vpn' ? _('VPN settings') : _('Battery settings'),
                     valign: Gtk.Align.CENTER,
                 });
-                preferences.connect('clicked', () => { window.visible_page_name = 'vpn'; });
+                preferences.connect('clicked', () => { window.visible_page_name = target; });
                 row.add_suffix(preferences);
             }
             row.add_suffix(toggle);
@@ -155,6 +158,44 @@ export default class TransparentMiniPanelPreferences extends ExtensionPreference
                 settings.connect(`changed::${key}`, syncToggles),
                 settings.connect(`writable-changed::${key}`, syncToggles),
             ]),
+        ];
+    }
+
+    _addBatteryPage(window, settings) {
+        const page = new Adw.PreferencesPage({
+            name: 'battery', title: _('Battery'), icon_name: 'battery-symbolic',
+        });
+        const display = new Adw.PreferencesGroup();
+        const percentage = new Adw.SwitchRow({title: _('Show battery percentage')});
+        settings.bind('battery-show-percentage', percentage, 'active', Gio.SettingsBindFlags.DEFAULT);
+        display.add(percentage);
+        page.add(display);
+
+        const colors = new Adw.PreferencesGroup({
+            title: _('Battery icon colors'),
+            description: _('Below the yellow threshold, the icon turns red. A lightning bolt indicates charging.'),
+        });
+        const green = Adw.SpinRow.new_with_range(2, 100, 1);
+        const yellow = Adw.SpinRow.new_with_range(1, 99, 1);
+        green.title = _('Green from (%)');
+        yellow.title = _('Yellow from (%)');
+        colors.add(green);
+        colors.add(yellow);
+        page.add(colors);
+        window.add(page);
+
+        const sync = () => {
+            const high = settings.get_int('battery-green-from');
+            const low = Math.min(settings.get_int('battery-yellow-from'), high - 1);
+            green.adjustment.configure(high, low + 1, 100, 1, 10, 0);
+            yellow.adjustment.configure(low, 1, high - 1, 1, 10, 0);
+        };
+        sync();
+        green.connect('notify::value', () => settings.set_int('battery-green-from', Math.round(green.value)));
+        yellow.connect('notify::value', () => settings.set_int('battery-yellow-from', Math.round(yellow.value)));
+        return [
+            settings.connect('changed::battery-green-from', sync),
+            settings.connect('changed::battery-yellow-from', sync),
         ];
     }
 

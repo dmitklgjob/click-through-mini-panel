@@ -147,3 +147,27 @@ msgstr "Добавить"
 
 msgid "Remove"
 msgstr "Удалить"
+
+msgid "Battery"
+msgstr "Батарея"
+
+msgid "Charging"
+msgstr "Зарядка"
+
+msgid "Battery settings"
+msgstr "Настройки батареи"
+
+msgid "Show battery percentage"
+msgstr "Показывать заряд в процентах"
+
+msgid "Battery icon colors"
+msgstr "Цвета значка батареи"
+
+msgid "Below the yellow threshold, the icon turns red. A lightning bolt indicates charging."
+msgstr "Если заряд ниже порога жёлтого цвета, значок становится красным. Молния означает, что батарея заряжается."
+
+msgid "Green from (%)"
+msgstr "Зелёный от (%)"
+
+msgid "Yellow from (%)"
+msgstr "Жёлтый от (%)"

@@ -1,4 +1,4 @@
-.PHONY: run package install uninstall
+.PHONY: run run-english package install uninstall
 
 EXTENSION_UUID := click-through-mini-panel@dmitklgjob.github.io
 BUILD_DIR := build
@@ -18,6 +18,10 @@ install: package
 uninstall:
 	gnome-extensions uninstall "$(EXTENSION_UUID)"
 	@printf '%s\n' "On Wayland, log out and log back in to finish removing the extension."
+
+run-english: export LC_ALL := C.UTF-8
+run-english: export LANGUAGE := en
+run-english: run
 
 run:
 	@set -eu; \

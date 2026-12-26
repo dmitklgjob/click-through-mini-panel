@@ -40,3 +40,11 @@
     color: #f9d65c;
     icon-size: 16px;
 }
+
+.transparent-mini-panel-battery {
+    spacing: 3px;
+}
+
+.transparent-mini-panel-battery StIcon {
+    icon-size: 16px;
+}

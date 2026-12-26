@@ -1,6 +1,6 @@
 # Click-Through Mini Panel
 
-A compact panel for GNOME Shell that keeps the clock, VPN status, and keyboard layout visible above your windows. Clicks pass through the panel while Ctrl is released. Hold Ctrl and drag to move it.
+A compact panel for GNOME Shell that keeps the clock, VPN status, keyboard layout, and battery level visible above your windows. Clicks pass through the panel while Ctrl is released. Hold Ctrl and drag to move it.
 
 ![Click-Through Mini Panel displaying the clock, VPN status, and keyboard layout above a text editor](screenshot.png)
 
@@ -19,6 +19,8 @@ Run `make package` to build a ZIP archive in `build/`.
 
 Hold Ctrl and right-click the panel to open its settings. You can also open them in the Extensions app. Adjust the panel's colors, transparency, and font, or hide and reorder its indicators. In the **VPN** tab, choose which NetworkManager connection types and individual connections count as VPNs.
 
+The **Battery** indicator appears last by default and hides when UPower reports no battery. Its icon is green at 50% or above, yellow at 25–49%, and red below 25%. A lightning bolt indicates charging. In the **Battery** tab you can adjust both thresholds and hide the percentage.
+
 The optional **Country code** is off by default. When enabled, the extension makes an HTTPS request to the selected country lookup service. That service sees the public IP address used for the request and returns a country code. You can turn this option off to stop those requests.
 
 ## Test locally
@@ -26,7 +28,7 @@ The optional **Country code** is off by default. When enabled, the extension mak
 From a Wayland session, run `make run` to start a nested GNOME Shell session with the extension enabled. This requires GNOME Shell's development kit and the GLib and gettext build tools. To test the English interface, run:
 
 ```sh
-LC_ALL=C.UTF-8 LANGUAGE=en make run
+make run-english
 ```
 
 ## License
